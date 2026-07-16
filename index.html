@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Forest</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(#7fd3ff,#b8f7c6);
+    overflow:hidden;
+}
+
+.container{
+    background:rgba(255,255,255,.85);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h1{
+    color:#2e7d32;
+}
+
+#timer{
+    font-size:70px;
+    margin:20px;
+    font-weight:bold;
+}
+
+button{
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:#43a047;
+    color:white;
+}
+
+button:hover{
+    background:#2e7d32;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<h1>🌿 Focus Forest</h1>
+
+<p>今日も森と一緒に勉強しよう。</p>
+
+<div id="timer">25:00</div>
+
+<button onclick="startTimer()">▶ START</button>
+
+</div>
+
+<script>
+
+let time=1500;
+let running=false;
+
+function startTimer(){
+
+if(running)return;
+
+running=true;
+
+setInterval(()=>{
+
+if(time>0){
+
+time--;
+
+let m=Math.floor(time/60);
+
+let s=time%60;
+
+document.getElementById("timer").innerHTML=
+String(m).padStart(2,"0")+":"+
+String(s).padStart(2,"0");
+
+}
+
+},1000);
+
+}
+
+</script>
+
+</body>
+</html>
